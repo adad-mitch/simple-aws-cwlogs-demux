@@ -74,19 +74,11 @@ Match log messages using regular expressions (default behavior):
 Query structured JSON logs using JMESPath expressions:
 ```hcl
 {
-  name           = "high-duration"
+  name           = "returned-500"
   type           = "jmespath"
-  pattern        = "fields.duration"
-  expected_value = 5000  # Match when duration > 5000
-  sns_topic_arn  = "arn:aws:sns:us-east-1:123456789012:perf-alerts"
-}
-
-# Or check for existence (truthy check)
-{
-  name          = "has-error-field"
-  type          = "jmespath"
-  pattern       = "error"  # Matches if "error" field exists and is truthy
-  sns_topic_arn = "arn:aws:sns:us-east-1:123456789012:error-alerts"
+  pattern        = "status"
+  expected_value = "500"
+  sns_topic_arn  = "arn:aws:sns:us-east-1:123456789012:error-alerts"
 }
 ```
 
